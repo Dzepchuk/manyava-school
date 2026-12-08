@@ -132,6 +132,13 @@
   order: 6
   audiences: [students]
   visible: true
+- id: students-online-safety
+  label: Безпека в інтернеті
+  path: /students/online-safety/
+  parentId: students
+  order: 7
+  audiences: [students, parents]
+  visible: true
 - id: contacts
   label: Контакти
   path: /contacts/

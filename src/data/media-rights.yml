@@ -515,3 +515,49 @@ media:
     bytes: 366762
     approvedBy: 'technical-administrator'
     approvedAt: '2026-11-12'
+  - id: teen-online-safety-cover
+    path: /media/teen-online-safety-cover.png
+    alt: Як не стати жертвою шахрайства — поради для підлітків
+    sourceUrl: https://khersonrda.gov.ua/wp-content/uploads/2026/12/ff4c89ce53dc61fae9aa2038402eda43.png
+    sourceDescription: Плакат кампанії для підлітків із публікації Херсонської РВА від 3 грудня 2026 року. Візуально збігається з вкладенням користувача.
+    license: Дозвіл користувача на публікацію на сайті ліцею
+    licenseProof: Запит користувача від 8 грудня 2026 року на публікацію пам’ятки з трьома плакатами.
+    depictsSchoolReality: false
+    containsChildren: true
+    publicationBasis: Користувач надав плакат із зображенням підлітка для публікації пам’ятки.
+    width: 1080
+    height: 1350
+    mimeType: image/png
+    bytes: 2050291
+    approvedBy: technical-administrator
+    approvedAt: 2026-12-08
+  - id: teen-online-safety-advice
+    path: /media/teen-online-safety-advice.png
+    alt: Поради щодо підозрілих вакансій, завдань від незнайомців і захисту облікового запису
+    sourceUrl: https://khersonrda.gov.ua/wp-content/uploads/2026/12/ff9f82e4a2e60356b41da7054a377b55.png
+    sourceDescription: Плакат кампанії для підлітків із публікації Херсонської РВА від 3 грудня 2026 року. Візуально збігається з вкладенням користувача.
+    license: Дозвіл користувача на публікацію на сайті ліцею
+    licenseProof: Запит користувача від 8 грудня 2026 року на публікацію пам’ятки з трьома плакатами.
+    depictsSchoolReality: false
+    containsChildren: false
+    width: 1080
+    height: 1350
+    mimeType: image/png
+    bytes: 432427
+    approvedBy: technical-administrator
+    approvedAt: 2026-12-08
+  - id: teen-online-safety-help
+    path: /media/teen-online-safety-help.png
+    alt: Пам’ятка про кримінальну відповідальність і контакти СБУ та екстрених служб
+    sourceUrl: https://khersonrda.gov.ua/wp-content/uploads/2026/12/191bf6b740552d452aced70764aeeaa6.png
+    sourceDescription: Плакат кампанії для підлітків із публікації Херсонської РВА від 3 грудня 2026 року. Візуально збігається з вкладенням користувача.
+    license: Дозвіл користувача на публікацію на сайті ліцею
+    licenseProof: Запит користувача від 8 грудня 2026 року на публікацію пам’ятки з трьома плакатами.
+    depictsSchoolReality: false
+    containsChildren: false
+    width: 1080
+    height: 1350
+    mimeType: image/png
+    bytes: 449083
+    approvedBy: technical-administrator
+    approvedAt: 2026-12-08

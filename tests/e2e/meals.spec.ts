@@ -6,9 +6,29 @@ test.describe('Сторінка харчування', () => {
     await page.goto('/parents/meals/');
   });
 
-  test('показує чотириденний цикл, страви, графік і документи', async ({ page }) => {
+  test('показує зимові меню, графік і страви та відкриває осіннє меню', async ({
+    page,
+    request,
+  }) => {
     await expect(page.getByRole('heading', { level: 1, name: 'Харчування учнів' })).toBeVisible();
-    await expect(page.getByText('Після четвертого дня меню')).toBeVisible();
+    const winterMenus = page.getByRole('region', { name: 'Зимове меню' });
+    const documents = [
+      ['Зимове меню ліцею', '/documents/lyceum-winter-menu-2026-2027.pdf'],
+      ['Зимове меню дошкільного підрозділу', '/documents/preschool-winter-menu-2026-2027.pdf'],
+    ] as const;
+    for (const [title, href] of documents) {
+      const link = winterMenus.getByRole('link', { name: new RegExp(title) });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', href);
+      const pdf = await request.get(href);
+      expect(pdf.ok()).toBe(true);
+      expect(pdf.headers()['content-type']).toContain('application/pdf');
+      expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    }
+
+    await expect(page.getByText('Пюре картопляне')).toBeHidden();
+    await page.getByText('Осіннє меню ліцею 2026/2027', { exact: true }).click();
+    await expect(page.getByText('Після четвертого дня осіннє ротаційне меню')).toBeVisible();
     await expect(
       page.getByRole('list', { name: 'Чотириденне ротаційне меню' }).locator(':scope > li'),
     ).toHaveCount(4);
@@ -21,7 +41,7 @@ test.describe('Сторінка харчування', () => {
     await expect(page.getByText('5–7 класи')).toBeVisible();
     await expect(page.getByText('9:35–9:50')).toBeVisible();
 
-    await expect(page.getByRole('link', { name: /Переглянути документ-джерело/ })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: /Повне осіннє меню ліцею/ })).toHaveAttribute(
       'href',
       '/documents/four-week-autumn-menu-2026-2027.pdf',
     );

@@ -21,6 +21,18 @@ const schedule = [
   { grades: '8–9 класи', time: '10:45–11:05' },
   { grades: '10–11 класи', time: '11:50–12:05' },
 ];
+const winterMenus = [
+  {
+    title: 'Зимове меню ліцею',
+    href: '/documents/lyceum-winter-menu-2026-2027.pdf',
+    pages: 13,
+  },
+  {
+    title: 'Зимове меню дошкільного підрозділу',
+    href: '/documents/preschool-winter-menu-2026-2027.pdf',
+    pages: 21,
+  },
+];
 const menuDays = [
   {
     day: 'День 1',
@@ -86,52 +98,61 @@ const menuDays = [
     />
 
     <header class="hero">
-      <div>
-        <p class="eyebrow">Щоденна турбота</p>
-        <h1>Харчування учнів</h1>
-        <p class="lead">
-          Актуальне меню на осінній період 2026/2027 навчального року, графік відвідування їдальні
-          та приклади готових страв.
-        </p>
-      </div>
-      <div class="hero-note">
-        <strong>4 дні</strong>
-        <span>Після четвертого дня меню знову починається з першого.</span>
-      </div>
+      <h1>Харчування учнів</h1>
+      <p class="lead">
+        Меню ліцею та дошкільного підрозділу, графік харчування учнів і фото готових страв.
+      </p>
     </header>
 
     <div class="meals-content">
       <section class="menu-section" aria-labelledby="menu-title">
         <div class="section-heading">
-          <p class="eyebrow">Осінній період</p>
-          <h2 id="menu-title">Меню на 4 дні</h2>
-          <p>Порції відрізняються за віком учнів відповідно до затвердженого меню.</p>
+          <h2 id="menu-title">Зимове меню</h2>
+          <p>Примірні чотиритижневі меню на зимовий період 2026/2027 навчального року.</p>
         </div>
 
-        <ol class="menu-grid" aria-label="Чотириденне ротаційне меню">
+        <div class="menu-documents">
           {
-            menuDays.map(({ day, dishes }) => (
-              <li class="menu-card">
-                <div class="menu-card-heading">
-                  <strong>{day}</strong>
-                </div>
-                <ul>
-                  {dishes.map((dish) => (
-                    <li>{dish}</li>
-                  ))}
-                </ul>
-              </li>
+            winterMenus.map(({ title, href, pages }) => (
+              <a class="document-link" href={href}>
+                <span>
+                  <strong>{title}</strong>
+                  <small>PDF · {pages} сторінок</small>
+                </span>
+                <span aria-hidden="true">↗</span>
+              </a>
             ))
           }
-        </ol>
+        </div>
 
-        <a class="document-link" href="/documents/four-week-autumn-menu-2026-2027.pdf">
-          <span>
-            <strong>Переглянути документ-джерело</strong>
-            <small>Повне осіннє меню · PDF · 12 сторінок</small>
-          </span>
-          <span aria-hidden="true">↗</span>
-        </a>
+        <details class="menu-archive">
+          <summary>Осіннє меню ліцею 2026/2027</summary>
+          <p>Після четвертого дня осіннє ротаційне меню знову починалося з першого.</p>
+          <ol class="menu-grid" aria-label="Чотириденне ротаційне меню">
+            {
+              menuDays.map(({ day, dishes }) => (
+                <li class="menu-card">
+                  <div class="menu-card-heading">
+                    <strong>{day}</strong>
+                  </div>
+                  <ul>
+                    {dishes.map((dish) => (
+                      <li>{dish}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))
+            }
+          </ol>
+
+          <a class="document-link" href="/documents/four-week-autumn-menu-2026-2027.pdf">
+            <span>
+              <strong>Повне осіннє меню ліцею</strong>
+              <small>PDF · 12 сторінок</small>
+            </span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </details>
       </section>
 
       <section class="schedule-section" aria-labelledby="schedule-title">
@@ -222,10 +243,6 @@ const menuDays = [
     padding-block: 2rem 4rem;
   }
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.38fr);
-    align-items: end;
-    gap: clamp(2rem, 8vw, 7rem);
     padding-block: var(--page-heading-gap);
   }
   h1 {
@@ -243,21 +260,6 @@ const menuDays = [
     margin: 1.5rem 0 0;
     color: var(--color-muted);
     font-size: clamp(1.1rem, 2vw, 1.3rem);
-  }
-  .hero-note {
-    display: grid;
-    gap: 0.5rem;
-    padding: 1.5rem;
-    background: var(--color-accent);
-    color: var(--color-ink);
-    border-radius: var(--radius-lg);
-  }
-  .hero-note strong {
-    font-size: clamp(2.4rem, 5vw, 4.5rem);
-    line-height: 1;
-  }
-  .hero-note span {
-    max-width: 18rem;
   }
   .meals-content {
     display: grid;
@@ -287,6 +289,20 @@ const menuDays = [
   }
   .section-heading.compact {
     max-width: 65rem;
+  }
+  .menu-documents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-block: 2rem;
+  }
+  .menu-archive {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1rem;
+  }
+  .menu-archive summary {
+    cursor: pointer;
+    font-weight: 800;
   }
   .menu-grid {
     display: grid;
@@ -405,24 +421,14 @@ const menuDays = [
     border-radius: var(--radius-md);
   }
   @media (max-width: 48rem) {
-    .hero,
-    .section-heading {
-      grid-template-columns: 1fr;
-    }
-    .hero {
-      align-items: stretch;
-    }
-    .menu-grid {
-      grid-template-columns: 1fr;
-    }
+    .section-heading,
+    .menu-documents,
+    .menu-grid,
     .gallery {
       grid-template-columns: 1fr;
     }
   }
   @media (max-width: 24rem) {
-    .menu-grid {
-      grid-template-columns: 1fr;
-    }
     .schedule-list div {
       display: grid;
       gap: 0.25rem;
